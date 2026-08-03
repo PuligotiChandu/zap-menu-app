@@ -1,0 +1,28 @@
+USE restaurant_db;
+
+INSERT INTO menu_items (name, description, price, category, is_veg, is_spicy, image_url) VALUES
+('Paneer Butter Masala', 'Creamy tomato-based paneer curry.', 250.00, 'main', TRUE, FALSE, 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398'),
+('Veg Biryani', 'Aromatic basmati rice with vegetables.', 220.00, 'main', TRUE, TRUE, 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7'),
+('Chicken Biryani', 'Classic spicy chicken biryani.', 320.00, 'main', FALSE, TRUE, 'https://images.unsplash.com/photo-1701579231349-d7459c64d3a3'),
+('Chicken Chettinad', 'Traditional spicy South Indian chicken curry.', 290.00, 'main', FALSE, TRUE, 'https://images.unsplash.com/photo-1604908176997-431fdd4b3de5'),
+('Butter Naan', 'Soft tandoor bread with butter.', 50.00, 'main', TRUE, FALSE, 'https://images.unsplash.com/photo-1601050690597-df0568f70950'),
+('Garlic Naan', 'Naan topped with garlic and butter.', 60.00, 'main', TRUE, FALSE, 'https://images.unsplash.com/photo-1601050690117-94f5f6fa7d41'),
+('Veg Fried Rice', 'Stir-fried rice with vegetables.', 180.00, 'main', TRUE, FALSE, 'https://images.unsplash.com/photo-1512058564366-c9e3b7d4d1aa'),
+('Chicken Fried Rice', 'Fried rice with chicken and vegetables.', 220.00, 'main', FALSE, TRUE, 'https://images.unsplash.com/photo-1603133872878-684f208fb84b'),
+('Gobi Manchurian', 'Crispy cauliflower in spicy sauce.', 180.00, 'starter', TRUE, TRUE, 'https://images.unsplash.com/photo-1604908177522-472f4c1d3e41'),
+('Paneer Tikka', 'Grilled paneer cubes with spices.', 240.00, 'starter', TRUE, TRUE, 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8'),
+('Chicken 65', 'Deep-fried spicy chicken bites.', 260.00, 'starter', FALSE, TRUE, 'https://images.unsplash.com/photo-1608039755401-742074f0548d'),
+('French Fries', 'Crispy salted fries.', 120.00, 'starter', TRUE, FALSE, 'https://images.unsplash.com/photo-1576107232684-1279f390859f'),
+('Veg Spring Rolls', 'Crunchy vegetable spring rolls.', 170.00, 'starter', TRUE, FALSE, 'https://images.unsplash.com/photo-1604909052743-94e838986d24'),
+('Chocolate Brownie', 'Warm chocolate brownie.', 150.00, 'dessert', TRUE, FALSE, 'https://images.unsplash.com/photo-1606313564200-e75d5e30476d'),
+('Gulab Jamun', 'Soft milk dumplings in sugar syrup.', 90.00, 'dessert', TRUE, FALSE, 'https://images.unsplash.com/photo-1605197161470-5b9b0c1a9c11'),
+('Ice Cream Sundae', 'Vanilla ice cream with chocolate syrup.', 140.00, 'dessert', TRUE, FALSE, 'https://images.unsplash.com/photo-1563805042-7684c019e1cb'),
+('Rasgulla', 'Soft cottage cheese dessert.', 80.00, 'dessert', TRUE, FALSE, 'https://images.unsplash.com/photo-1628294896516-5fef1f4d3d4b'),
+('Fresh Lime Soda', 'Refreshing lime soda.', 70.00, 'drink', TRUE, FALSE, 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd'),
+('Mango Juice', 'Fresh mango juice.', 90.00, 'drink', TRUE, FALSE, 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4'),
+('Cold Coffee', 'Chilled coffee with ice cream.', 130.00, 'drink', TRUE, FALSE, 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735'),
+('Masala Chai', 'Traditional Indian tea.', 40.00, 'drink', TRUE, FALSE, 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f'),
+('Masala Dosa', 'South Indian crispy dosa.', 150.00, 'main', TRUE, TRUE, 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976'),
+('Idli Sambar', 'Steamed rice cakes with sambar.', 90.00, 'main', TRUE, FALSE, 'https://images.unsplash.com/photo-1589302168068-964664d93dc0'),
+('Fish Fry', 'Crispy spicy fried fish.', 310.00, 'starter', FALSE, TRUE, 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62'),
+('Prawn Curry', 'Spicy prawn curry with coconut gravy.', 350.00, 'main', FALSE, TRUE, 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38');
