@@ -1,6 +1,6 @@
 const PLACEHOLDER = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'
 
-export default function MenuCard({ item, isSuggested, onAddToCart }) {
+export default function MenuCard({ item, isSuggested, quantity, onAddToCart, onUpdateQty }) {
   return (
     <div className={`menu-card card${isSuggested ? ' suggested' : ''}`}>
       <img
@@ -25,22 +25,42 @@ export default function MenuCard({ item, isSuggested, onAddToCart }) {
 
         <div className="d-flex align-items-center justify-content-between mt-auto">
           <span className="price">₹{parseFloat(item.price).toFixed(0)}</span>
-          <button
-            className="btn btn-sm"
-            style={{
-              background: 'var(--primary)',
-              color: '#fff',
-              borderRadius: '20px',
-              fontSize: '0.78rem',
-              padding: '0.3rem 0.8rem',
-              border: 'none',
-              transition: 'opacity 0.2s',
-            }}
-            onClick={() => onAddToCart(item)}
-            aria-label={`Add ${item.name} to cart`}
-          >
-            + Add
-          </button>
+          {quantity > 0 ? (
+            <div className="quantity-control" role="group" aria-label={`${item.name} quantity`}>
+              <button
+                type="button"
+                onClick={() => onUpdateQty(item.id, quantity - 1)}
+                aria-label={`Decrease ${item.name} quantity`}
+              >
+                −
+              </button>
+              <span aria-live="polite">{quantity}</span>
+              <button
+                type="button"
+                onClick={() => onUpdateQty(item.id, quantity + 1)}
+                aria-label={`Increase ${item.name} quantity`}
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            <button
+              className="btn btn-sm"
+              style={{
+                background: 'var(--primary)',
+                color: '#fff',
+                borderRadius: '20px',
+                fontSize: '0.78rem',
+                padding: '0.3rem 0.8rem',
+                border: 'none',
+                transition: 'opacity 0.2s',
+              }}
+              onClick={() => onAddToCart(item)}
+              aria-label={`Add ${item.name} to cart`}
+            >
+              + Add
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Offcanvas } from 'bootstrap'
 
 export default function CartOffcanvas({ show, cart, cartTotal, onClose, onRemove, onUpdateQty }) {
   const offcanvasRef = useRef(null)
@@ -6,14 +7,15 @@ export default function CartOffcanvas({ show, cart, cartTotal, onClose, onRemove
 
   useEffect(() => {
     // Bootstrap offcanvas init
-    if (offcanvasRef.current && window.bootstrap) {
-      bsRef.current = new window.bootstrap.Offcanvas(offcanvasRef.current, { backdrop: true })
+    if (offcanvasRef.current) {
+      bsRef.current = new Offcanvas(offcanvasRef.current, { backdrop: true })
       offcanvasRef.current.addEventListener('hidden.bs.offcanvas', onClose)
     }
     return () => {
       if (offcanvasRef.current) {
         offcanvasRef.current.removeEventListener('hidden.bs.offcanvas', onClose)
       }
+      bsRef.current?.dispose()
     }
   }, [])
 
@@ -59,21 +61,26 @@ export default function CartOffcanvas({ show, cart, cartTotal, onClose, onRemove
                 <div className="d-flex align-items-center gap-2">
                   <div className="input-group input-group-sm" style={{ width: '90px' }}>
                     <button
+                      type="button"
                       className="btn btn-outline-secondary btn-sm"
                       onClick={() => onUpdateQty(item.id, item.qty - 1)}
+                      aria-label={`Decrease ${item.name} quantity`}
                     >−</button>
                     <span className="input-group-text" style={{ minWidth: '32px', justifyContent: 'center' }}>
                       {item.qty}
                     </span>
                     <button
+                      type="button"
                       className="btn btn-outline-secondary btn-sm"
                       onClick={() => onUpdateQty(item.id, item.qty + 1)}
+                      aria-label={`Increase ${item.name} quantity`}
                     >+</button>
                   </div>
                   <span style={{ fontWeight: 600, minWidth: '48px', textAlign: 'right' }}>
                     ₹{(parseFloat(item.price) * item.qty).toFixed(0)}
                   </span>
                   <button
+                    type="button"
                     className="btn btn-sm btn-outline-danger"
                     style={{ borderRadius: '50%', width: '28px', height: '28px', padding: 0, lineHeight: 1 }}
                     onClick={() => onRemove(item.id)}

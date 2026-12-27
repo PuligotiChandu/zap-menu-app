@@ -1,6 +1,6 @@
 # ZapMenu 🍽️ — Restaurant Menu with AI Chat Assistant
 
-A full-stack app with a React + Bootstrap frontend, a Django REST API backend, MySQL database, and a Groq LLM-powered chat assistant that suggests menu items.
+A full-stack app with a React + Bootstrap frontend, a Django REST API backend, MySQL database, and a Google Gemini-powered menu assistant.
 
 ![ZapMenu Screenshot](screenshot.png)
 
@@ -13,7 +13,7 @@ A full-stack app with a React + Bootstrap frontend, a Django REST API backend, M
 | Frontend | React 18 (Vite), Bootstrap 5, Axios |
 | Backend  | Python 3.11, Django 5, DRF          |
 | Database | MySQL 8                             |
-| AI       | Groq API (llama-3.1-8b-instant)     |
+| AI       | Google Gemini API (Gemini 2.0 Flash)|
 
 ---
 
@@ -22,7 +22,7 @@ A full-stack app with a React + Bootstrap frontend, a Django REST API backend, M
 - Python 3.10+
 - Node.js 18+
 - MySQL 8 running locally
-- A free [Groq API key](https://console.groq.com/) (free tier, no credit card)
+- A [Google Gemini API key](https://aistudio.google.com/apikey) for generative chat (optional; menu-aware fallback works without it)
 
 ---
 
@@ -48,7 +48,7 @@ pip install -r requirements.txt
 # 5. Configure environment
 # Edit backend/.env and fill in your values:
 #   DB_PASSWORD=<your mysql root password>
-#   GROQ_API_KEY=<your groq api key from https://console.groq.com/>
+#   GEMINI_API_KEY=<your Gemini API key from https://aistudio.google.com/apikey>
 
 # 6. Run migrations
 python manage.py migrate
@@ -96,7 +96,7 @@ DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_HOST=127.0.0.1
 DB_PORT=3306
-GROQ_API_KEY=gsk_...
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
 ---
@@ -121,7 +121,8 @@ mysql -u root -p zap_menu < seed_menu.sql
 ## Features
 
 - ✅ 23 seeded menu items across 4 categories
-- ✅ AI chat assistant (Groq llama-3.1-8b-instant)
+- ✅ Conversational AI chat assistant (Google Gemini; requires `GEMINI_API_KEY`)
+- ✅ Menu-aware local responses when no Gemini API key is configured
 - ✅ Yellow glow highlight on AI-suggested cards
 - ✅ Cart with localStorage persistence
 - ✅ Category filter buttons (Stretch Goal)

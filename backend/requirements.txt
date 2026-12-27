@@ -4,3 +4,4 @@ mysqlclient==2.2.8
 django-cors-headers==4.9.0
 python-dotenv==1.2.2
 groq==1.6.0
+google-genai==3.12.0

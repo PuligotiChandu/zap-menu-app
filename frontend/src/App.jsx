@@ -107,7 +107,9 @@ export default function App() {
               suggestedIds={suggestedIds}
               activeCategory={activeCategory}
               onCategoryChange={setActiveCategory}
+              cart={cart}
               onAddToCart={addToCart}
+              onUpdateQty={updateQty}
             />
           </div>
 

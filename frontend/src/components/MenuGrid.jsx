@@ -10,7 +10,7 @@ const CATEGORIES = [
 
 export default function MenuGrid({
   items, loading, error, suggestedIds,
-  activeCategory, onCategoryChange, onAddToCart
+  activeCategory, onCategoryChange, cart, onAddToCart, onUpdateQty
 }) {
   if (loading) {
     return (
@@ -59,7 +59,9 @@ export default function MenuGrid({
               <MenuCard
                 item={item}
                 isSuggested={suggestedIds.includes(item.id)}
+                quantity={cart.find(cartItem => cartItem.id === item.id)?.qty || 0}
                 onAddToCart={onAddToCart}
+                onUpdateQty={onUpdateQty}
               />
             </div>
           ))}
